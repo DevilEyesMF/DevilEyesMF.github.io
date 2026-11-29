@@ -8,6 +8,7 @@ export default function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy("sources");
     eleventyConfig.addPassthroughCopy("favicon.ico");
     eleventyConfig.addPassthroughCopy("CNAME");
+    eleventyConfig.addPassthroughCopy("robots.txt");
 
     eleventyConfig.addFilter("galleryPath", (url) =>
         url.split("/").filter(Boolean).slice(2).join("/")
