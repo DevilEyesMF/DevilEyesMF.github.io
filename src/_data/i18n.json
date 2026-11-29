@@ -1,0 +1,36 @@
+{
+  "en": {
+    "nav": {
+      "home": "Home",
+      "about": "About me",
+      "gallery": "Gallery",
+      "contact": "Contact"
+    },
+    "footer": {
+      "tagline": "From wild shores to loud taverns, I frame the legends as they unfold.",
+      "navigation": "Navigation",
+      "latest": "Latest",
+      "copyright": "2026 Remko Claes - All rights reserved"
+    },
+    "latest": {
+      "graphicdesignsyntra": "Graphic Design Syntra"
+    }
+  },
+  "nl": {
+    "nav": {
+      "home": "Home",
+      "about": "Over mij",
+      "gallery": "Galerij",
+      "contact": "Contact"
+    },
+    "footer": {
+      "tagline": "Van wilde kusten tot luide taveernes, ik leg de legendes vast terwijl ze zich ontvouwen.",
+      "navigation": "Navigatie",
+      "latest": "Meest recent",
+      "copyright": "2026 Remko Claes - Alle rechten voorbehouden"
+    },
+    "latest": {
+      "graphicdesignsyntra": "Grafisch Design Syntra"
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{%- set text = i18n[lang] -%}
+<!DOCTYPE html>
+<html lang="{{ lang or 'en' }}" id="html" data-bs-theme="light">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{{ title }} | Remko Claes Photography</title>
+        <meta name="description" content="{{ description }}">
+        <link rel="icon" type="image/x-icon" href="/favicon.ico">
+        <script src="/js/darkmodetoggle.js"></script>
+        <link rel="stylesheet" href="/scss/custom.css">
+        <link rel="stylesheet" href="/bootstrap-icons/font/bootstrap-icons.min.css">
+        {% for href in styles %}
+        <link rel="stylesheet" href="{{ href }}">
+        {% endfor %}
+    </head>
+
+    <body class="d-flex flex-column min-vh-100">
+
+        <!-- Navbar -->
+        <div class="sticky-top">
+            <nav class="navbar navbar-expand-md bg-dark-subtle text-light" data-bs-theme="dark">
+                <div class="container">
+                    <a href="/{{ lang }}/" class="navbar-brand">
+                        <img src="/sources/logo/nbg_white_captainclaeslogo_simple.png" style="max-height: 50px">
+                    </a>
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="nav">
+                        <ul class="navbar-nav me-auto">
+                            <li class="nav-item">
+                                <a class="nav-link {% if page.url == '/' + lang + '/' %}active{% endif %}" href="/{{ lang }}/">{{ text.nav.home }}</a>
+                            </li>
+                            <li class="nav-item">
+                                <a
+                                    class="nav-link {% if page.url.startsWith('/' + lang + '/about-me/') %}active{% endif %}"
+                                    href="/{{ lang }}/about-me/">{{ text.nav.about }}</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {% if page.url.startsWith('/' + lang + '/gallery/') %}active{% endif %}" href="/{{ lang }}/gallery/">
+                                    {{ text.nav.gallery }}</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {% if page.url.startsWith('/' + lang + '/contact/') %}active{% endif %}" href="/{{ lang }}/contact/">
+                                    {{ text.nav.contact }}</a>
+                            </li>
+                        </ul>
+                        <ul class="navbar-nav me-5">
+                            <li class="d-inline-flex">
+                                <div>
+                                    <a href="#" id="en-link" class="nav-link small {% if lang == 'en' %}active{% endif %}">EN</a>
+                                </div>
+                                <div>
+                                    <span class="text-secondary-emphasis d-inline-flex py-2 px-2 px-md-0">|</span>
+                                </div>
+                                <div>
+                                    <a href="#" id="nl-link" class="nav-link small {% if lang == 'nl' %}active{% endif %}">NL</a>
+                                </div>
+                            </li>
+                        </ul>
+                        <ul class="navbar-nav">
+                            <li class="nav-item align-items-center d-inline-flex">
+                                <i class="bi bi-sun"></i>
+                                <div class="form-check form-switch ms-2">
+                                    <input class="form-check-input text-light" type="checkbox" role="switch" id="darkModeSwitch" data-bs-toggle="tooltip"/>
+                                </div>
+                                <i class="bi bi-moon"></i>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Content -->
+        <main class="container flex-fill">
+            {{ content | safe }}
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-dark-subtle text-light pt-4 pb-3 mt-5" data-bs-theme="dark">
+            <div class="container" data-bs-theme="dark">
+                <div class="row text-center text-lg-start">
+                    <div class="col-12 col-lg-5 order-0 order-lg-0 mb-3 mb-lg-0">
+                        <div class="row text-center text-lg-start">
+                            <div class="col-12 col-lg-6">
+                                <h3 class="font-stixt fw-bold mb-4">Remko Claes Photography</h3>
+                                <p>{{ text.footer.tagline }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-2 order-2 order-lg-1 mb-3 mb-lg-0">
+                        <img src="/sources/logo/nbg_white_captainclaeslogo_full.png" class="img-fluid w-25 w-lg-100" alt="logo">
+                    </div>
+                    <div class="col-12 col-lg-5 order-1 order-lg-2 mb-3 mb-lg-0">
+                        <div class="row text-center text-lg-start justify-content-lg-end">
+                            <div class="col-12 col-lg-auto offset-lg-2">
+                                <h5 class="fw-bold">{{ text.footer.navigation }}</h5>
+                                <ul class="list-unstyled">
+                                    <li>
+                                        <a href="/{{ lang }}/" class="text-light text-decoration-none">{{ text.nav.home }}</a>
+                                    </li>
+                                    <li>
+                                        <a href="/{{ lang }}/about-me/" class="text-light text-decoration-none">{{ text.nav.about }}</a>
+                                    </li>
+                                    <li>
+                                        <a href="/{{ lang }}/gallery/" class="text-light text-decoration-none">{{ text.nav.gallery }}</a>
+                                    </li>
+                                    <li>
+                                        <a href="/{{ lang }}/contact/" class="text-light text-decoration-none">{{ text.nav.contact }}</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-12 col-lg-auto offset-lg-1">
+                                <h5 class="fw-bold">{{ text.footer.latest }}</h5>
+                                <ul class="list-unstyled">
+                                    <li>
+                                        <a href="/{{ lang }}/gallery/graphicdesign-syntra/" class="text-light text-decoration-none">{{ text.latest.graphicdesignsyntra }}</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row text-center text-lg-start">
+                    <div class="col">
+                        <a href="https://www.instagram.com/captain.claes/" class="text-light text-decoration-none mx-1 p-0" target="_blank">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="mailto:contact@captainclaes.com" class="text-light text-decoration-none mx-1 p-0">
+                            <i class="bi bi-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+                <hr class="my-3 border-secondary">
+                <div class="text-center text-secondary small">
+                    &copy; {{ text.footer.copyright }}<br>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Cookie Banner -->
+        <div id="cookie-banner" class="alert alert-dark fixed-bottom mb-0 rounded-0 text-center d-none" role="alert">
+            <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+                <span>
+                    This website uses cookies to ensure you get the best experience.
+                    <a href="/{{ lang }}/privacy/" target="_blank" class="link-body-emphasis">Learn more</a>
+                </span>
+                <div>
+                    <button id="decline-cookies" class="btn btn-outline-secondary mt-2 mt-md-0">Decline</button>
+                    <button id="accept-cookies" class="btn btn-secondary mt-2 mt-md-0">Got it!</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scripts -->
+        <script src="/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+        <script src="/js/languagetoggle.js" defer></script>
+        <script src="/js/cookies.js" defer></script>
+        {% for src in scripts %}
+        <script src="{{ src }}" defer></script>
+        {% endfor %}
+
+    </body>
+</html>

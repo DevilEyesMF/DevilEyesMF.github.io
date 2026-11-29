@@ -1,3 +1,10 @@
+(function () {
+    let currentTheme = null;
+    try { saved = localStorage.getItem('bsTheme'); } catch (e) { };
+    const prefersDarkScheme = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.setAttribute('data-bs-theme', saved || (prefersDarkScheme ? 'dark' : 'light'));
+})();
+
 document.addEventListener('DOMContentLoaded', (event) => {
     const htmlElement = document.documentElement;
     const switchElement = document.getElementById('darkModeSwitch');

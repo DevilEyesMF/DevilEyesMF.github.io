@@ -1,0 +1,13 @@
+{
+    "layout": "gallery.njk",
+    "styles": [
+        "/justifiedgallery/justifiedgallery.min.css",
+        "/fancybox/fancybox.css"
+    ],
+    "scripts": [
+        "/js/jquery3-7-1.js",
+        "/justifiedgallery/jquery.justifiedgallery.min.js",
+        "/fancybox/fancybox.umd.js",
+        "/js/gallery.js"
+    ]
+}
