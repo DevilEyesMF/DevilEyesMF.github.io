@@ -1,30 +1,6 @@
 const $gallery = $("#gallery");
 
-// Load images (if path is provided)
-if ($gallery.attr('data-gallery-path')) {
-    const basePath = $gallery.attr('data-gallery-path');
-
-    $.getJSON(basePath + "images.json", function (data) {
-        data.images.reverse().forEach(function (image) {
-            const fullPath = basePath + image;
-
-            const $a = $("<a>", {
-                href: fullPath,
-                "data-fancybox": "gallery"
-            });
-
-            const $img = $("<img>", {
-                src: fullPath,
-                alt: ""
-            });
-
-            $a.append($img);
-            $gallery.append($a);
-        });
-        // Initialize gallery
-        initGallery($gallery);
-    });
-} else {
+if ($gallery.length) {
     initGallery($gallery);
 }
 
@@ -34,6 +10,7 @@ function initGallery($gal) {
         margins: 20,
         lastRow: 'center',
         border: 0,
+        captions: false,
     }).on('jg.complete', function () {
         Fancybox.bind('[data-fancybox="gallery"]', {
             Toolbar: {
