@@ -7,6 +7,9 @@
         <title>{{ title }} | Remko Claes Photography</title>
         <meta name="description" content="{{ description }}">
         <link rel="icon" type="image/x-icon" href="/favicon.ico">
+        <link rel="canonical" href="https://www.remkoclaes.com{{ page.url }}">
+        <link rel="alternate" hreflang="en" href="https://www.remkoclaes.com{{ page.url | replace('/' + lang + '/', '/en/') }}">
+        <link rel="alternate" hreflang="nl" href="https://www.remkoclaes.com{{ page.url | replace('/' + lang + '/', '/nl/') }}">
         <script src="/js/darkmodetoggle.js"></script>
         <link rel="stylesheet" href="/scss/custom.css">
         <link rel="stylesheet" href="/bootstrap-icons/font/bootstrap-icons.min.css">
