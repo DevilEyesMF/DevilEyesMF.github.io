@@ -58,6 +58,8 @@ $carousel-dark-indicator-active-bg: white;
 @import "../bootstrap/scss/utilities/api";
 
 // 8. Add additional custom code here
+
+// Fonts
 @font-face {
 	font-family: "nunito";
 	src: url(/sources/fonts/NunitoSans/NunitoSans-Variable.ttf)
@@ -74,6 +76,7 @@ $carousel-dark-indicator-active-bg: white;
 	font-style: normal;
 }
 
+// Utils
 .fw-thin {
 	font-weight: 100;
 }
@@ -93,6 +96,20 @@ $carousel-dark-indicator-active-bg: white;
 
 	.w-lg-50 {
 		width: 50% !important;
+	}
+}
+
+// Custom styles
+.text-title {
+	font-family: outfit;
+	font-weight: 100;
+	@include media-breakpoint-up(lg) {
+		margin-top: 1rem;
+		margin-bottom: 2rem;
+	}
+	@include media-breakpoint-down(md) {
+		margin-top: 0.5rem;
+		margin-bottom: 0.5rem;
 	}
 }
 
