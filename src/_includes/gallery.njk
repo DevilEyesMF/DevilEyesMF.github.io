@@ -6,7 +6,7 @@ layout: base.njk
 {% set crumbs = page.url | breadcrumbs(collections.all) %}
 {% if crumbs | length > 1 %}
 <nav class="mt-3" aria-label="breadcrumb">
-    <ol class="breadcrumb">
+    <ol class="breadcrumb mb-0">
         {% for crumb in crumbs %}
         {% if loop.last %}
         <li class="breadcrumb-item active" aria-current="page">{{ crumb.title }}</li>
@@ -19,7 +19,7 @@ layout: base.njk
 {% endif %}
 
 <!-- Title -->
-<div class="row my-3">
+<div class="row">
     <div class="col">
         <h1 class="text-center text-title">{{ title }}</h1>
     </div>
@@ -27,6 +27,7 @@ layout: base.njk
 
 <!-- Categories -->
 {% set kids = collections.all | childPages(page.url) %}
+{% if kids | length > 0 %}
 <div class="row g-3 mb-5">
     <div class="col-10 offset-1 col-lg-12 offset-lg-0">
         <div class="gallery-categories">
@@ -41,9 +42,9 @@ layout: base.njk
         </div>
     </div>
 </div>
-
-{% if kids | length > 0 %}
-<hr>
+    {% if (content | trim) %}
+    <hr>
+    {% endif %}
 {% endif %}
 
 <!-- Content -->
