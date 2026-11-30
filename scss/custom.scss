@@ -60,26 +60,39 @@ $carousel-dark-indicator-active-bg: white;
 // 8. Add additional custom code here
 @font-face {
 	font-family: "nunito";
-	src: url(/sources/fonts/NunitoSans-Variable.ttf) format("truetype");
-	font-weight: 100 1000;
-	font-style: normal;
-}
-
-@font-face {
-	font-family: "stixt";
-	src: url(/sources/fonts/STIXTwoText-VariableFont_wght.ttf)
+	src: url(/sources/fonts/NunitoSans/NunitoSans-Variable.ttf)
 		format("truetype");
 	font-weight: 100 1000;
 	font-style: normal;
 }
 
-.font-stixt {
-	font-family: stixt;
+@font-face {
+	font-family: "outfit";
+	src: url(/sources/fonts/Outfit/Outfit-VariableFont_wght.ttf)
+		format("truetype");
+	font-weight: 100 1000;
+	font-style: normal;
+}
+
+.fw-thin {
+	font-weight: 100;
+}
+
+.fw-extralight {
+	font-weight: 200;
+}
+
+.font-outfit {
+	font-family: outfit;
 }
 
 @include media-breakpoint-up(lg) {
 	.w-lg-100 {
 		width: 100% !important;
+	}
+
+	.w-lg-50 {
+		width: 50% !important;
 	}
 }
 

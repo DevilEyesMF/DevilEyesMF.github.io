@@ -24,8 +24,8 @@
         <div class="sticky-top">
             <nav class="navbar navbar-expand-md bg-dark-subtle text-light" data-bs-theme="dark">
                 <div class="container">
-                    <a href="/{{ lang }}/" class="navbar-brand">
-                        <img src="/sources/logo/nbg_white_captainclaeslogo_simple.png" style="max-height: 50px">
+                    <a href="/{{ lang }}/" class="navbar-brand d-flex align-items-center" style="height: 60px">
+                        <img src="/sources/logo/logo_small_white.svg" alt="logo" style="height: 30px; width: auto; justify-content: center;">
                     </a>
                     <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
                         <span class="navbar-toggler-icon"></span>
@@ -88,13 +88,13 @@
                     <div class="col-12 col-lg-5 order-0 order-lg-0 mb-3 mb-lg-0">
                         <div class="row text-center text-lg-start">
                             <div class="col-12 col-lg-6">
-                                <h3 class="font-stixt fw-bold mb-4">Remko Claes Photography</h3>
+                                <h3 class="font-outfit fw-thin mb-4">Remko Claes Photography</h3>
                                 <p>{{ text.footer.tagline }}</p>
                             </div>
                         </div>
                     </div>
-                    <div class="col-12 col-lg-2 order-2 order-lg-1 mb-3 mb-lg-0">
-                        <img src="/sources/logo/nbg_white_captainclaeslogo_full.png" class="img-fluid w-25 w-lg-100" alt="logo">
+                    <div class="col-12 col-lg-2 order-2 order-lg-1 mb-3 mb-lg-0 d-flex justify-content-center align-items-center">
+                        <img src="/sources/logo/logo_small_white.svg" class="img-fluid w-lg-50 w-25 " alt="logo">
                     </div>
                     <div class="col-12 col-lg-5 order-1 order-lg-2 mb-3 mb-lg-0">
                         <div class="row text-center text-lg-start justify-content-lg-end">
@@ -118,8 +118,19 @@
                             <div class="col-12 col-lg-auto offset-lg-1">
                                 <h5 class="fw-bold">{{ text.footer.latest }}</h5>
                                 <ul class="list-unstyled">
+                                {% for url in latest %}
+                                    {% for item in collections.all %}
+                                        {% if item.url == "/" ~ lang ~ url %}
+                                            <li>
+                                                <a href="{{ item.url }}" class="text-light text-decoration-none">
+                                                    {{ item.data.title }}
+                                                </a>
+                                            </li>
+                                        {% endif %}
+                                    {% endfor %}
+                                {% endfor %}
                                     <li>
-                                        <a href="/{{ lang }}/gallery/graphicdesign-syntra/" class="text-light text-decoration-none">{{ text.latest.graphicdesignsyntra }}</a>
+                                        <a href="/{{ lang }}/gallery/graphicdesign-syntra/" class="text-light text-decoration-none">{{ item.title }}</a>
                                     </li>
                                 </ul>
                             </div>
