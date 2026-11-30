@@ -60,7 +60,7 @@ layout: base.njk
         <div id="gallery" class="gallery justified-gallery">
             {% for image in images %}
             <a href="/sources/images/gallery/{{ galleryPath }}/{{ image | urlencode }}" data-fancybox="gallery">
-                <img src="/sources/images/gallery/{{ galleryPath }}/{{ image | urlencode }}"
+                <img src="/sources/images/gallery-thumbs/{{ galleryPath }}/{{ image | thumbName | urlencode }}"
                     alt="{{ title }} by Remko Claes">
             </a>
             {% endfor %}

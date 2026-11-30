@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "build": "eleventy",
-    "copyright": "exiftool -@ scripts/copyright.args sources/images/gallery"
+    "copyright": "exiftool -@ scripts/copyright.args sources/images/gallery sources/images/gallery-thumbs",
+    "thumbnails": "node scripts/thumbnails.js"
   },
   "repository": {
     "type": "git",
@@ -21,5 +22,8 @@
   "homepage": "https://github.com/DevilEyesMF/DevilEyesMF.github.io#readme",
   "dependencies": {
     "@11ty/eleventy": "^3.1.8"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }

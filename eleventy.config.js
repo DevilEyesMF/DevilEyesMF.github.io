@@ -14,6 +14,10 @@ export default function (eleventyConfig) {
         url.split("/").filter(Boolean).slice(2).join("/")
     );
 
+    eleventyConfig.addFilter("thumbName", (file) =>
+        file.replace(/\.[^.]+$/, "") + "-thumbnail.webp"
+    );
+
     eleventyConfig.addFilter("breadcrumbs", (url, pages) => {
         const parts = url.split("/").filter(Boolean); // e.g. ["en", "gallery", "motorsports", "f1"]
         const crumbs = [];
