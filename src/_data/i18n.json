@@ -2,8 +2,8 @@
   "en": {
     "nav": {
       "home": "Home",
-      "about": "About me",
       "gallery": "Gallery",
+      "about": "About me",
       "contact": "Contact"
     },
     "footer": {
@@ -11,16 +11,13 @@
       "navigation": "Navigation",
       "latest": "Latest",
       "copyright": "2026 Remko Claes - All rights reserved"
-    },
-    "latest": {
-      "graphicdesignsyntra": "Graphic Design Syntra"
     }
   },
   "nl": {
     "nav": {
       "home": "Home",
-      "about": "Over mij",
       "gallery": "Gallerij",
+      "about": "Over mij",
       "contact": "Contact"
     },
     "footer": {
@@ -28,9 +25,6 @@
       "navigation": "Navigatie",
       "latest": "Recent",
       "copyright": "2026 Remko Claes - Alle rechten voorbehouden"
-    },
-    "latest": {
-      "graphicdesignsyntra": "Grafisch Design Syntra"
     }
   }
 }
