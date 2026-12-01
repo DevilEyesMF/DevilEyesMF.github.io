@@ -12025,6 +12025,16 @@ textarea.form-control-lg {
   }
 }
 
+p a {
+  color: var(--bs-secondary-color);
+  text-decoration: underline;
+  transition: color 250ms ease-out;
+}
+p a:hover {
+  color: var(--bs-emphasis-color);
+  transition: 0ms;
+}
+
 button.simple-btn {
   text-align: center;
   font-size: x-large;
