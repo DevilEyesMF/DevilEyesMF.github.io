@@ -29,11 +29,16 @@ export default function (eleventyConfig) {
         return crumbs;
     });
 
-    eleventyConfig.addFilter("childPages", (pages, url) => {
+    eleventyConfig.addFilter("childPages", (pages, url, direction = "desc") => {
         const depth = url.split("/").filter(Boolean).length + 1;
+        const dir = direction === "asc" ? 1 : -1;
         return pages
             .filter((p) => p.url.startsWith(url) && p.url !== url && p.url.split("/").filter(Boolean).length === depth)
-            .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || (a.data.title ?? "").localeCompare(b.data.title ?? ""));
+            .sort(
+                (a, b) =>
+                    dir * ((Number(a.data.order) || 999) - (Number(b.data.order) || 999)) ||
+                    (a.data.title ?? "").localeCompare(b.data.title ?? "")
+            );
     });
 
     return {

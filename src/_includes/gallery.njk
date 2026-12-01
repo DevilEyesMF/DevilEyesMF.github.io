@@ -26,7 +26,7 @@ layout: base.njk
 </div>
 
 <!-- Categories -->
-{% set kids = collections.all | childPages(page.url) %}
+{% set kids = collections.all | childPages(page.url, sortOrder or "asc") %}
 {% if kids | length > 0 %}
 <div class="row g-3 mb-5">
     <div class="col-10 offset-1 col-lg-12 offset-lg-0">
