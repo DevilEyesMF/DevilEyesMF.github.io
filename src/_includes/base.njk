@@ -36,13 +36,13 @@
                                 <a class="nav-link {% if page.url == '/' + lang + '/' %}active{% endif %}" href="/{{ lang }}/">{{ text.nav.home }}</a>
                             </li>
                             <li class="nav-item">
+                                <a class="nav-link {% if page.url.startsWith('/' + lang + '/gallery/') %}active{% endif %}" href="/{{ lang }}/gallery/">
+                                    {{ text.nav.gallery }}</a>
+                            </li>
+                            <li class="nav-item">
                                 <a
                                     class="nav-link {% if page.url.startsWith('/' + lang + '/about-me/') %}active{% endif %}"
                                     href="/{{ lang }}/about-me/">{{ text.nav.about }}</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link {% if page.url.startsWith('/' + lang + '/gallery/') %}active{% endif %}" href="/{{ lang }}/gallery/">
-                                    {{ text.nav.gallery }}</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link {% if page.url.startsWith('/' + lang + '/contact/') %}active{% endif %}" href="/{{ lang }}/contact/">
@@ -105,10 +105,10 @@
                                         <a href="/{{ lang }}/" class="text-light text-decoration-none">{{ text.nav.home }}</a>
                                     </li>
                                     <li>
-                                        <a href="/{{ lang }}/about-me/" class="text-light text-decoration-none">{{ text.nav.about }}</a>
+                                        <a href="/{{ lang }}/gallery/" class="text-light text-decoration-none">{{ text.nav.gallery }}</a>
                                     </li>
                                     <li>
-                                        <a href="/{{ lang }}/gallery/" class="text-light text-decoration-none">{{ text.nav.gallery }}</a>
+                                        <a href="/{{ lang }}/about-me/" class="text-light text-decoration-none">{{ text.nav.about }}</a>
                                     </li>
                                     <li>
                                         <a href="/{{ lang }}/contact/" class="text-light text-decoration-none">{{ text.nav.contact }}</a>
