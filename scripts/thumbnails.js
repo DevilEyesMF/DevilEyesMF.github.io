@@ -35,7 +35,7 @@ for await (const file of walk(ROOT)) {
     await fs.mkdir(path.dirname(outFile), { recursive: true });
     await sharp(file)
         .rotate()
-        .resize(512, 512, { fit: "inside", withoutEnlargement: true })
+        .resize(800, 800, { fit: "inside", withoutEnlargement: true })
         .webp({ quality: 85 })
         .toFile(outFile);
     made++;
