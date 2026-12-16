@@ -12038,6 +12038,7 @@ p a:hover {
 button.simple-btn {
   text-align: center;
   font-size: x-large;
+  color: var(--bs-body-color);
   padding: 1rem;
   background-color: var(--bs-bg-color);
   border: 3px solid var(--bs-body-color);
